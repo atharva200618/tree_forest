@@ -1,7 +1,4 @@
-export const dynamic = "force-dynamic";
-
-import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { ForestGuide } from "@/components/chatbot/ForestGuide";
+import { Sidebar } from "@/components/layout/Sidebar";
 
 export default function PlatformLayout({
   children,
@@ -9,9 +6,11 @@ export default function PlatformLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <DashboardShell>{children}</DashboardShell>
-      <ForestGuide />
-    </>
+    <div className="flex min-h-screen bg-[#020617]">
+      <Sidebar />
+      <main className="flex-1 overflow-y-auto">
+        {children}
+      </main>
+    </div>
   );
 }
