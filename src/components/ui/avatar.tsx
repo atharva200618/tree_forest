@@ -29,7 +29,7 @@ export function Avatar({ src, fallback, size = "md", className }: AvatarProps) {
   return (
     <div
       className={cn(
-        "flex items-center justify-center rounded-full bg-noir-teal/30 font-semibold text-noir-glow",
+        "flex items-center justify-center rounded-full bg-accent-moss/30 font-semibold text-accent-glow",
         size === "sm" && "h-8 w-8 text-xs",
         size === "md" && "h-10 w-10 text-sm",
         size === "lg" && "h-16 w-16 text-2xl",

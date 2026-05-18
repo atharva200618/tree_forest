@@ -1,13 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { liveActivities } from "@/lib/mock-data";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { useLiveActivity } from "@/hooks/useLiveActivity";
+import { liveActivities } from "@/lib/mock-data";
+
+// Convert mock-data shape to LiveEvent seed so ticker isn't empty before DB loads
+const SEED = liveActivities.map((a) => ({
+  id: a.id,
+  icon: a.icon,
+  message: a.message,
+  time: a.time,
+}));
 
 export function LiveActivityCards() {
+  const events = useLiveActivity(SEED);
+  const visible = events.slice(0, 5);
+
   return (
     <div className="relative hidden h-[480px] lg:block">
-      {liveActivities.map((item, i) => (
+      {visible.map((item, i) => (
         <motion.div
           key={item.id}
           className="absolute w-72"
@@ -33,18 +45,24 @@ export function LiveActivityCards() {
           }}
         >
           <GlassCard className="p-4">
-            <motion.div className="flex items-start gap-3">
+            <div className="flex items-start gap-3">
               <span className="text-xl">{item.icon}</span>
               <div>
-                <p className="text-sm leading-snug text-noir-beige">
+                <p className="text-sm leading-snug text-accent-warm">
                   {item.message}
                 </p>
-                <p className="mt-1 text-xs text-noir-beige/40">{item.time}</p>
+                <p className="mt-1 text-xs text-accent-warm/40">{item.time}</p>
               </div>
-            </motion.div>
+            </div>
           </GlassCard>
         </motion.div>
       ))}
+
+      {/* Live indicator */}
+      <div className="absolute -top-2 right-0 flex items-center gap-1.5 rounded-full border border-accent-glow/20 bg-bg-charcoal/80 px-3 py-1 text-xs text-accent-glow backdrop-blur-sm">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-glow" />
+        Live
+      </div>
     </div>
   );
 }

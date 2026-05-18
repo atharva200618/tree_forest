@@ -8,9 +8,9 @@ const createSchema = z.object({
   description: z.string().min(10).max(2000),
   image_url: z.string().url(),
   tree_type: z.string().min(2).max(60),
-  latitude: z.number().optional().nullable(),
-  longitude: z.number().optional().nullable(),
-  location_label: z.string().optional().nullable(),
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+  location_label: z.string().min(2).max(120),
 });
 
 export async function GET(request: Request) {

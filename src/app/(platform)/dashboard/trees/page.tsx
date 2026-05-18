@@ -18,14 +18,14 @@ export default async function MyTreesPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-noir-beige">
+      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-accent-warm">
         My trees & stories
       </h1>
       {stories.length === 0 ? (
         <Card>
-          <CardContent className="p-8 text-center text-noir-beige/50">
+          <CardContent className="p-8 text-center text-accent-warm/50">
             No stories yet.{" "}
-            <Link href="/upload" className="text-noir-glow hover:underline">
+            <Link href="/upload" className="text-accent-glow:underline">
               Upload your first plantation
             </Link>
           </CardContent>
@@ -39,10 +39,27 @@ export default async function MyTreesPage() {
                   <Image src={s.image_url} alt={s.title} fill className="object-cover" />
                 </div>
                 <div>
-                  <p className="font-medium text-noir-beige">{s.title}</p>
-                  <p className="text-sm text-noir-glow">{s.tree_type}</p>
-                  <p className="text-xs text-noir-beige/40">
-                    {s.status} · {formatRelativeTime(s.created_at)}
+                  <p className="font-medium text-accent-warm">{s.title}</p>
+                  <p className="text-sm text-accent-glow">{s.tree_type}</p>
+                  <p className="text-xs text-accent-warm/40">
+                    <span
+                      className={
+                        s.status === "approved"
+                          ? "text-accent-glow"
+                          : s.status === "pending"
+                            ? "text-amber-400/90"
+                            : "text-red-400/80"
+                      }
+                    >
+                      {s.status === "pending"
+                        ? "Pending review"
+                        : s.status === "approved"
+                          ? "Approved"
+                          : "Rejected"}
+                    </span>
+                    {" · "}
+                    {formatRelativeTime(s.created_at)}
+                    {s.latitude && s.longitude ? " · On map" : ""}
                   </p>
                 </div>
               </div>

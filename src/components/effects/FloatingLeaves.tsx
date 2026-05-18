@@ -19,7 +19,7 @@ export function FloatingLeaves() {
       {LEAVES.map((leaf) => (
         <motion.span
           key={leaf.id}
-          className="absolute rounded-full bg-noir-glow/20"
+          className="absolute rounded-full bg-accent-glow/20"
           style={{
             left: leaf.left,
             width: leaf.size,

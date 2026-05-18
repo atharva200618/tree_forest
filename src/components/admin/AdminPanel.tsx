@@ -61,7 +61,7 @@ export function AdminPanel() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-noir-beige">
+      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-accent-warm">
         Admin dashboard
       </h1>
 
@@ -74,8 +74,8 @@ export function AdminPanel() {
         ].map((s) => (
           <Card key={s.label}>
             <CardContent className="p-5">
-              <p className="text-2xl text-noir-glow">{s.value ?? 0}</p>
-              <p className="text-sm text-noir-beige/50">{s.label}</p>
+              <p className="text-2xl text-accent-glow">{s.value ?? 0}</p>
+              <p className="text-sm text-accent-warm/50">{s.label}</p>
             </CardContent>
           </Card>
         ))}
@@ -90,10 +90,10 @@ export function AdminPanel() {
             {analytics.topTrees.map(([tree, count]) => (
               <div
                 key={tree}
-                className="flex justify-between text-sm text-noir-beige/70"
+                className="flex justify-between text-sm text-accent-warm/70"
               >
                 <span>{tree}</span>
-                <span className="text-noir-glow">{count}</span>
+                <span className="text-accent-glow">{count}</span>
               </div>
             ))}
           </CardContent>
@@ -111,8 +111,8 @@ export function AdminPanel() {
               className="flex flex-col gap-3 rounded-xl border border-white/5 p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
-                <p className="font-medium text-noir-beige">{story.title}</p>
-                <p className="text-xs text-noir-beige/50">
+                <p className="font-medium text-accent-warm">{story.title}</p>
+                <p className="text-xs text-accent-warm/50">
                   @{story.profiles?.username} · {story.status}
                 </p>
               </div>

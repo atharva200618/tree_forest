@@ -35,17 +35,17 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     useUIStore();
 
   return (
-    <div className="flex min-h-screen bg-noir-bg">
+    <div className="flex min-h-screen bg-bg-charcoal">
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 w-64 border-r border-white/5 bg-noir-secondary/90 backdrop-blur-xl transition-transform lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 w-64 border-r border-white/5 bg-bg-midnight/90 backdrop-blur-xl transition-transform lg:static lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
         <div className="flex h-full flex-col p-6">
           <Link href="/" className="flex items-center gap-2">
-            <Trees className="h-5 w-5 text-noir-glow" />
-            <span className="font-[family-name:var(--font-cormorant)] text-lg text-noir-beige">
+            <Trees className="h-5 w-5 text-accent-glow" />
+            <span className="font-[family-name:var(--font-cormorant)] text-lg text-accent-warm">
               Forest Noir
             </span>
           </Link>
@@ -62,8 +62,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition",
                     active
-                      ? "bg-noir-forest/50 text-noir-glow"
-                      : "text-noir-beige/60 hover:bg-white/5 hover:text-noir-beige"
+                      ? "bg-bg-graphite/50 text-accent-glow"
+                      : "text-accent-warm/60:bg-white/5:text-accent-warm"
                   )}
                 >
                   <item.icon className="h-4 w-4" />
@@ -74,7 +74,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </nav>
           <Link
             href="/admin"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-noir-beige/40 hover:text-noir-glow"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-accent-warm/40:text-accent-glow"
           >
             <Shield className="h-4 w-4" />
             Admin
@@ -92,10 +92,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="flex flex-1 flex-col lg:pl-0">
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-white/5 bg-noir-bg/80 px-4 py-3 backdrop-blur-xl lg:px-8">
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-white/5 bg-bg-charcoal/80 px-4 py-3 backdrop-blur-xl lg:px-8">
           <button
             type="button"
-            className="lg:hidden text-noir-beige"
+            className="lg:hidden text-accent-warm"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open menu"
           >
@@ -104,7 +104,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex flex-1 items-center gap-2 rounded-xl border border-white/10 bg-noir-secondary/50 px-4 py-2 text-sm text-noir-beige/40 lg:max-w-md"
+            className="flex flex-1 items-center gap-2 rounded-xl border border-white/10 bg-bg-midnight/50 px-4 py-2 text-sm text-accent-warm/40 lg:max-w-md"
           >
             <Search className="h-4 w-4" />
             Search users, trees, stories...

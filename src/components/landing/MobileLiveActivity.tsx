@@ -10,7 +10,7 @@ export function MobileLiveActivity() {
         <GlassCard key={item.id} className="p-3">
           <div className="flex items-center gap-3 text-sm">
             <span>{item.icon}</span>
-            <span className="text-noir-beige/80">{item.message}</span>
+            <span className="text-accent-warm/80">{item.message}</span>
           </div>
         </GlassCard>
       ))}

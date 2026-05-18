@@ -16,10 +16,10 @@ export default async function DashboardPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-noir-beige">
+        <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-accent-warm">
           Welcome, {profile.username}
         </h1>
-        <p className="mt-1 text-noir-beige/50">
+        <p className="mt-1 text-accent-warm/50">
           Level {Math.floor(profile.xp / 200) + 1} · {profile.streak} day streak
         </p>
       </div>
@@ -32,9 +32,9 @@ export default async function DashboardPage() {
         ].map((item) => (
           <Card key={item.label}>
             <CardContent className="p-5">
-              <item.icon className="h-5 w-5 text-noir-glow" />
-              <p className="mt-3 text-2xl font-light text-noir-beige">{item.value}</p>
-              <p className="text-sm text-noir-beige/50">{item.label}</p>
+              <item.icon className="h-5 w-5 text-accent-glow" />
+              <p className="mt-3 text-2xl font-light text-accent-warm">{item.value}</p>
+              <p className="text-sm text-accent-warm/50">{item.label}</p>
             </CardContent>
           </Card>
         ))}

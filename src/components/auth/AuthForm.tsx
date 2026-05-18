@@ -66,12 +66,12 @@ export function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <Card className="w-full max-w-md border-noir-glow/10">
+    <Card className="w-full max-w-md border-accent-glow/10">
       <CardHeader>
         <CardTitle>
           {mode === "login" ? "Welcome back, planter" : "Join the forest"}
         </CardTitle>
-        <p className="text-sm text-noir-beige/50">
+        <p className="text-sm text-accent-warm/50">
           {mode === "login"
             ? "Sign in to share stories and track your trees"
             : "Create an account and become part of the movement"}
@@ -111,16 +111,16 @@ export function AuthForm({ mode }: AuthFormProps) {
         </Button>
 
         {mode === "login" && (
-          <p className="text-center text-xs text-noir-beige/40">
-            <Link href="/auth/signup" className="text-noir-glow hover:underline">
+          <p className="text-center text-xs text-accent-warm/40">
+            <Link href="/auth/signup" className="text-accent-glow:underline">
               Create account
             </Link>
           </p>
         )}
         {mode === "signup" && (
-          <p className="text-center text-xs text-noir-beige/40">
+          <p className="text-center text-xs text-accent-warm/40">
             Already planting?{" "}
-            <Link href="/auth/login" className="text-noir-glow hover:underline">
+            <Link href="/auth/login" className="text-accent-glow:underline">
               Sign in
             </Link>
           </p>

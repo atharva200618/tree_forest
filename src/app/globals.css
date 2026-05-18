@@ -1,23 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --noir-bg: #0b1020;
-  --noir-secondary: #111827;
-  --noir-forest: #1f3b2d;
-  --noir-teal: #2d6a6a;
-  --noir-beige: #d6c6b8;
-  --noir-glow: #7ee787;
-  --noir-glow-dim: rgba(126, 231, 135, 0.15);
-  --noir-glass: rgba(17, 24, 39, 0.6);
+  /* Cinematic Base Colors */
+  --bg-charcoal: #020617;
+  --bg-midnight: #081120;
+  --bg-graphite: #0f172a;
+  --accent-moss: #8BA888;
+  --accent-moss-light: #C6D8C0;
+  --accent-warm: #EAE7DC;
+  --glow-accent: #6B9B7F;
+  --glow-accent-dim: rgba(107, 155, 127, 0.12);
+
+  /* Glass Layers */
+  --glass-dark: rgba(8, 17, 32, 0.5);
+  --glass-medium: rgba(15, 23, 42, 0.6);
+  --glass-light: rgba(107, 155, 127, 0.08);
+
+  /* Depth Layers */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-deep: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 32px rgba(107, 155, 127, 0.2);
+  --shadow-inset: inset 0 1px 0 rgba(230, 230, 220, 0.05);
 }
 
 @theme inline {
-  --color-noir-bg: var(--noir-bg);
-  --color-noir-secondary: var(--noir-secondary);
-  --color-noir-forest: var(--noir-forest);
-  --color-noir-teal: var(--noir-teal);
-  --color-noir-beige: var(--noir-beige);
-  --color-noir-glow: var(--noir-glow);
+  --color-bg-charcoal: var(--bg-charcoal);
+  --color-bg-midnight: var(--bg-midnight);
+  --color-bg-graphite: var(--bg-graphite);
+  --color-accent-moss: var(--accent-moss);
+  --color-accent-moss-light: var(--accent-moss-light);
+  --color-accent-warm: var(--accent-warm);
+  --color-glow-accent: var(--glow-accent);
   --font-sans: var(--font-outfit);
   --font-display: var(--font-cormorant);
 }
@@ -27,63 +41,148 @@ html {
 }
 
 body {
-  background: var(--noir-bg);
-  color: var(--noir-beige);
+  background: var(--bg-charcoal);
+  color: var(--accent-warm);
   font-family: var(--font-outfit), system-ui, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse 800px 400px at 50% 0%, rgba(107, 155, 127, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse 600px 600px at 0% 100%, rgba(15, 23, 42, 0.4) 0%, transparent 60%),
+              radial-gradient(ellipse 600px 600px at 100% 50%, rgba(107, 155, 127, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+  animation: ambient-drift 40s ease-in-out infinite;
 }
 
 ::selection {
-  background: rgba(126, 231, 135, 0.3);
-  color: #fff;
+  background: rgba(107, 155, 127, 0.3);
+  color: var(--accent-warm);
 }
 
+/* MapLibre 3D globe — Forest Noir theme (free, no API key) */
+.maplibregl-ctrl-group {
+  background: rgba(2, 6, 23, 0.85) !important;
+  border: 1px solid rgba(107, 155, 127, 0.2) !important;
+  backdrop-filter: blur(12px);
+}
+.maplibregl-ctrl-group button {
+  filter: invert(1) brightness(0.9);
+}
+.maplibregl-ctrl-group button:hover {
+  background: rgba(107, 155, 127, 0.25) !important;
+}
+.maplibregl-canvas {
+  outline: none;
+}
+
+/* Enhanced Glass Components */
 .glass-card {
-  background: var(--noir-glass);
+  background: var(--glass-medium);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(107, 155, 127, 0.15);
+  box-shadow:
+    var(--shadow-soft),
+    var(--shadow-inset),
+    var(--shadow-glow) 0 0 0 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.glass-card:hover {
+  background: var(--glass-medium);
+  border-color: rgba(107, 155, 127, 0.25);
+  box-shadow:
+    var(--shadow-medium),
+    var(--shadow-inset),
+    var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.glass-card-sm {
+  background: var(--glass-dark);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(126, 231, 135, 0.12);
-  box-shadow:
-    0 0 40px rgba(126, 231, 135, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(107, 155, 127, 0.1);
+  box-shadow: var(--shadow-soft), var(--shadow-inset);
+}
+
+.glass-card-sm:hover {
+  border-color: rgba(107, 155, 127, 0.2);
+  background: var(--glass-medium);
+}
+
+.glow-border {
+  border-color: rgba(107, 155, 127, 0.15);
+  transition: all 0.3s ease;
 }
 
 .glow-border:hover {
-  border-color: rgba(126, 231, 135, 0.35);
-  box-shadow: 0 0 30px rgba(126, 231, 135, 0.12);
+  border-color: rgba(107, 155, 127, 0.35);
+  box-shadow: 0 0 24px rgba(107, 155, 127, 0.2);
 }
 
-.text-gradient-glow {
-  background: linear-gradient(135deg, #d6c6b8 0%, #7ee787 100%);
+/* Gradient Text */
+.text-gradient-warm {
+  background: linear-gradient(135deg, var(--accent-warm) 0%, var(--accent-moss-light) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-@keyframes fog-drift {
-  0%,
-  100% {
-    transform: translateX(0) translateY(0);
-    opacity: 0.4;
+.text-gradient-glow {
+  background: linear-gradient(135deg, var(--accent-moss-light) 0%, var(--glow-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Keyframe Animations */
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(50px, -30px);
   }
   50% {
-    transform: translateX(30px) translateY(-15px);
+    transform: translate(-20px, -50px);
+  }
+  75% {
+    transform: translate(40px, 20px);
+  }
+}
+
+@keyframes aurora-wave {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateX(-100%) translateY(0);
+  }
+  50% {
     opacity: 0.6;
+    transform: translateX(0) translateY(-10px);
   }
 }
 
 @keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(126, 231, 135, 0.3);
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(107, 155, 127, 0.3);
   }
   50% {
-    box-shadow: 0 0 40px rgba(126, 231, 135, 0.55);
+    box-shadow: 0 0 40px rgba(107, 155, 127, 0.55);
   }
 }
 
 @keyframes float-soft {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0);
   }
   50% {
@@ -91,16 +190,57 @@ body {
   }
 }
 
-.animate-fog {
-  animation: fog-drift 20s ease-in-out infinite;
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animate-float {
-  animation: float-soft 6s ease-in-out infinite;
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes breathing {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 @keyframes marquee {
@@ -112,7 +252,85 @@ body {
   }
 }
 
+/* Animation Utilities */
+.animate-fog {
+  animation: ambient-drift 40s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: aurora-wave 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down 0.6s ease-out;
+}
+
+.animate-shimmer {
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in-left 0.5s ease-out;
+}
+
+.animate-breathing {
+  animation: breathing 3s ease-in-out infinite;
+}
+
 .animate-marquee {
   animation: marquee 30s linear infinite;
   width: max-content;
 }
+
+/* Scroll Effects */
+.scroll-fade {
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.scroll-fade:hover {
+  opacity: 1;
+}
+
+/* Depth Utilities */
+.depth-1 {
+  box-shadow: var(--shadow-soft);
+}
+
+.depth-2 {
+  box-shadow: var(--shadow-medium);
+}
+
+.depth-3 {
+  box-shadow: var(--shadow-deep);
+}
+
+/* Backdrop Blur Variations */
+.blur-sm-glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.blur-md-glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.blur-lg-glass {
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+}
+

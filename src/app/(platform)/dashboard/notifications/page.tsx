@@ -30,14 +30,14 @@ export default function NotificationsPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-noir-beige">
+      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-accent-warm">
         Notifications
       </h1>
       {loading ? (
         <Skeleton className="h-20 w-full" />
       ) : items.length === 0 ? (
         <Card>
-          <CardContent className="p-8 text-center text-noir-beige/50">
+          <CardContent className="p-8 text-center text-accent-warm/50">
             No notifications yet
           </CardContent>
         </Card>
@@ -50,15 +50,15 @@ export default function NotificationsPage() {
               onClick={() => !n.read && markRead([n.id])}
               className={`w-full rounded-xl border p-4 text-left transition ${
                 n.read
-                  ? "border-white/5 bg-noir-secondary/30 opacity-60"
-                  : "border-noir-glow/20 bg-noir-forest/20"
+                  ? "border-white/5 bg-bg-midnight/30 opacity-60"
+                  : "border-accent-glow/20 bg-bg-graphite/20"
               }`}
             >
-              <p className="font-medium text-noir-beige">{n.title}</p>
+              <p className="font-medium text-accent-warm">{n.title}</p>
               {n.body && (
-                <p className="mt-1 text-sm text-noir-beige/60">{n.body}</p>
+                <p className="mt-1 text-sm text-accent-warm/60">{n.body}</p>
               )}
-              <p className="mt-2 text-xs text-noir-beige/40">
+              <p className="mt-2 text-xs text-accent-warm/40">
                 {formatRelativeTime(n.created_at)}
               </p>
             </button>

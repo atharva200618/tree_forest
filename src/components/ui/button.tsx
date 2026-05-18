@@ -4,17 +4,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-noir-glow/50 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-glow/50 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-noir-glow text-noir-bg hover:shadow-[0_0_30px_rgba(126,231,135,0.35)] hover:-translate-y-0.5",
+          "bg-accent-glow text-bg-charcoal:shadow-[0_0_30px_rgba(126,231,135,0.35)]:-translate-y-0.5",
         secondary:
-          "border border-noir-beige/20 bg-transparent text-noir-beige hover:border-noir-glow/40 hover:text-noir-glow",
-        ghost: "text-noir-beige/70 hover:bg-white/5 hover:text-noir-beige",
-        destructive: "bg-red-900/80 text-red-100 hover:bg-red-900",
-        teal: "bg-noir-teal text-white hover:bg-noir-teal/80",
+          "border border-accent-warm/20 bg-transparent text-accent-warm:border-accent-glow/40:text-accent-glow",
+        ghost: "text-accent-warm/70:bg-white/5:text-accent-warm",
+        destructive: "bg-red-900/80 text-red-100:bg-red-900",
+        teal: "bg-accent-moss text-white:bg-accent-moss/80",
       },
       size: {
         default: "h-10 px-5 py-2",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
-import type mapboxgl from "mapbox-gl";
+import type { GeoJSONSource, Map as MaplibreMap } from "maplibre-gl";
 import createGlobe from "cobe";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -34,7 +34,11 @@ interface ForestGlobeProps {
   onMarkerSelect?: (marker: GlobeMarker | null) => void;
 }
 
-const DEFAULT_VIEW = { center: [20, 20] as [number, number], zoom: 1.4 };
+const DEFAULT_VIEW = { center: [77, 22] as [number, number], zoom: 1.5 };
+
+/** Free vector tiles — no API key required (CARTO + OpenStreetMap) */
+const FREE_MAP_STYLE =
+  "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
 
 function markersToGeoJSON(markers: GlobeMarker[]) {
   return {
@@ -57,7 +61,7 @@ function markersToGeoJSON(markers: GlobeMarker[]) {
   };
 }
 
-/* ─── Cobe 3D Globe (fallback when no Mapbox token) ─── */
+/* ─── Cobe 3D Globe (free WebGL fallback — zero API key) ─── */
 function CobeGlobe({
   markers,
   variant,
@@ -216,22 +220,21 @@ function CobeGlobe({
   );
 }
 
-/* ─── Mapbox 3D Globe (primary — Google Earth style) ─── */
-function MapboxGlobe({
+/* ─── MapLibre 3D Globe (free — no API key) ─── */
+function MapLibreGlobe({
   markers = [],
   variant,
   className,
   onMarkerSelect,
-}: ForestGlobeProps) {
+  onFallback,
+}: ForestGlobeProps & { onFallback?: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const mapRef = useRef<any>(null);
+  const mapRef = useRef<MaplibreMap | null>(null);
   const markersRef = useRef(markers);
   const onSelectRef = useRef(onMarkerSelect);
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<GlobeMarker | null>(null);
   const isPreview = variant === "preview";
-  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
   markersRef.current = markers;
   onSelectRef.current = onMarkerSelect;
@@ -243,38 +246,42 @@ function MapboxGlobe({
   }, [markers]);
 
   useEffect(() => {
-    if (!containerRef.current || !token || mapRef.current) return;
+    if (!containerRef.current || mapRef.current) return;
     let spinInterval: ReturnType<typeof setInterval> | null = null;
     let destroyed = false;
 
     (async () => {
-      const mapboxgl = (await import("mapbox-gl")).default;
-      await import("mapbox-gl/dist/mapbox-gl.css");
+      const maplibregl = (await import("maplibre-gl")).default;
+      await import("maplibre-gl/dist/maplibre-gl.css");
       if (destroyed || !containerRef.current) return;
 
-      mapboxgl.accessToken = token;
-
-      const map = new mapboxgl.Map({
+      const map = new maplibregl.Map({
         container: containerRef.current,
-        style: "mapbox://styles/mapbox/satellite-streets-v12",
-        projection: "globe",
+        style: FREE_MAP_STYLE,
         center: DEFAULT_VIEW.center,
         zoom: DEFAULT_VIEW.zoom,
         pitch: 0,
         bearing: 0,
-        antialias: true,
-        fadeDuration: 300,
       });
 
       mapRef.current = map;
 
       map.addControl(
-        new mapboxgl.NavigationControl({ visualizePitch: true }),
+        new maplibregl.NavigationControl({ visualizePitch: true }),
         "top-right"
       );
 
+      map.on("error", () => {
+        onFallback?.();
+      });
+
       map.on("style.load", () => {
-        map.setFog({
+        map.setProjection({ type: "globe" });
+
+        const mapWithFog = map as MaplibreMap & {
+          setFog?: (spec: Record<string, string | number>) => void;
+        };
+        mapWithFog.setFog?.({
           color: "rgb(2, 6, 23)",
           "high-color": "#1a2838",
           "horizon-blend": 0.08,
@@ -282,13 +289,10 @@ function MapboxGlobe({
           "star-intensity": 0.15,
         });
 
-        map.addSource("mapbox-dem", {
-          type: "raster-dem",
-          url: "mapbox://mapbox.mapbox-terrain-dem-v1",
-          tileSize: 512,
-          maxzoom: 14,
-        });
-        map.setTerrain({ source: "mapbox-dem", exaggeration: 1.4 });
+        if (map.getSource("forest-trees")) {
+          setReady(true);
+          return;
+        }
 
         map.addSource("forest-trees", {
           type: "geojson",
@@ -346,8 +350,7 @@ function MapboxGlobe({
           filter: ["has", "point_count"],
           layout: {
             "text-field": ["get", "point_count_abbreviated"],
-            "text-font": ["DIN Pro Medium", "Arial Unicode MS Bold"],
-            "text-size": 13,
+            "text-size": 12,
           },
           paint: { "text-color": "#020617" },
         });
@@ -380,15 +383,15 @@ function MapboxGlobe({
         setReady(true);
       });
 
-      map.on("click", "clusters", (e) => {
+      map.on("click", "clusters", async (e) => {
         const features = map.queryRenderedFeatures(e.point, {
           layers: ["clusters"],
         });
         if (!features.length) return;
         const clusterId = features[0].properties?.cluster_id as number;
-        const source = map.getSource("forest-trees") as mapboxgl.GeoJSONSource;
-        source.getClusterExpansionZoom(clusterId, (err, zoom) => {
-          if (err || zoom == null) return;
+        const source = map.getSource("forest-trees") as GeoJSONSource;
+        try {
+          const zoom = await source.getClusterExpansionZoom(clusterId);
           map.easeTo({
             center: (features[0].geometry as GeoJSON.Point).coordinates as [
               number,
@@ -397,7 +400,9 @@ function MapboxGlobe({
             zoom,
             duration: 800,
           });
-        });
+        } catch {
+          /* cluster expansion unavailable */
+        }
       });
 
       map.on("click", "unclustered-point", (e) => {
@@ -448,12 +453,12 @@ function MapboxGlobe({
       setReady(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token, isPreview]);
+  }, [isPreview, onFallback]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const source = map.getSource("forest-trees");
+    const source = map.getSource("forest-trees") as GeoJSONSource | undefined;
     if (source) source.setData(markersToGeoJSON(markers));
   }, [markers, ready]);
 
@@ -497,7 +502,7 @@ function MapboxGlobe({
           onReset={handleReset}
           onZoomIn={handleZoomIn}
           onZoomOut={handleZoomOut}
-          label="3D Earth · Satellite terrain · Pinch or scroll to zoom"
+          label="3D Earth · Free OpenStreetMap · Pinch or scroll to zoom"
         />
       </motion.div>
 
@@ -641,13 +646,15 @@ function MarkerPopup({
   );
 }
 
-/* ─── Public export ─── */
+/* ─── Public export — 100% free, no API key ─── */
 export function ForestGlobe(props: ForestGlobeProps) {
-  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
-  const hasToken = Boolean(token && token !== "pk.placeholder");
+  const [useCobe, setUseCobe] = useState(false);
 
-  if (hasToken) {
-    return <MapboxGlobe {...props} />;
+  if (useCobe) {
+    return <CobeGlobe {...props} />;
   }
-  return <CobeGlobe {...props} />;
+
+  return (
+    <MapLibreGlobe {...props} onFallback={() => setUseCobe(true)} />
+  );
 }

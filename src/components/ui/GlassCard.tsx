@@ -1,21 +1,27 @@
+import React from "react";
 import { cn } from "@/lib/utils";
 
-interface GlassCardProps {
+interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: "default" | "sm" | "elevated";
   children: React.ReactNode;
-  className?: string;
-  hover?: boolean;
 }
 
-export function GlassCard({ children, className, hover = true }: GlassCardProps) {
-  return (
-    <div
-      className={cn(
-        "glass-card rounded-2xl",
-        hover && "glow-border transition-all duration-300",
-        className
-      )}
-    >
-      {children}
-    </div>
-  );
-}
+export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
+  ({ className, variant = "default", ...props }, ref) => {
+    const variants = {
+      default: "glass-card",
+      sm: "glass-card-sm",
+      elevated: "glass-card depth-2",
+    };
+
+    return (
+      <div
+        ref={ref}
+        className={cn(variants[variant], "rounded-lg p-4", className)}
+        {...props}
+      />
+    );
+  }
+);
+
+GlassCard.displayName = "GlassCard";

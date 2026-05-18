@@ -39,14 +39,14 @@ export default async function ProfilePage({
           size="lg"
         />
         <div>
-          <h1 className="font-[family-name:var(--font-cormorant)] text-4xl text-noir-beige">
+          <h1 className="font-[family-name:var(--font-cormorant)] text-4xl text-accent-warm">
             {profile.username}
           </h1>
           {profile.location && (
-            <p className="text-sm text-noir-beige/50">{profile.location}</p>
+            <p className="text-sm text-accent-warm/50">{profile.location}</p>
           )}
           {profile.bio && (
-            <p className="mt-2 max-w-lg text-noir-beige/70">{profile.bio}</p>
+            <p className="mt-2 max-w-lg text-accent-warm/70">{profile.bio}</p>
           )}
           <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
             <Badge>{stats.treesPlanted} trees</Badge>
@@ -66,7 +66,7 @@ export default async function ProfilePage({
               <Card key={i}>
                 <CardContent className="p-4 text-center">
                   <span className="text-2xl">{b.icon}</span>
-                  <p className="mt-1 text-sm text-noir-beige">{b.title}</p>
+                  <p className="mt-1 text-sm text-accent-warm">{b.title}</p>
                 </CardContent>
               </Card>
             );
@@ -74,7 +74,7 @@ export default async function ProfilePage({
       </div>
 
       <div>
-        <h2 className="mb-4 font-[family-name:var(--font-cormorant)] text-2xl text-noir-beige">
+        <h2 className="mb-4 font-[family-name:var(--font-cormorant)] text-2xl text-accent-warm">
           Story gallery
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -84,9 +84,9 @@ export default async function ProfilePage({
                 <Image src={s.image_url} alt={s.title} fill className="object-cover" />
               </div>
               <CardContent className="p-4">
-                <p className="font-medium text-noir-beige">{s.title}</p>
-                <p className="text-xs text-noir-glow">{s.tree_type}</p>
-                <p className="text-xs text-noir-beige/40">
+                <p className="font-medium text-accent-warm">{s.title}</p>
+                <p className="text-xs text-accent-glow">{s.tree_type}</p>
+                <p className="text-xs text-accent-warm/40">
                   {formatRelativeTime(s.created_at)}
                 </p>
               </CardContent>

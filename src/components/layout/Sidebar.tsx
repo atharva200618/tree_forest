@@ -85,7 +85,7 @@ export function Sidebar() {
                 className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-sm font-medium transition-all duration-300 ${
                   active
                     ? "bg-green-500/10 text-green-400 shadow-[0_0_30px_rgba(34,197,94,0.18)]"
-                    : "text-white/60 hover:bg-white/5 hover:text-white"
+                    : "text-white/60:bg-white/5:text-white"
                 }`}
               >
                 <div

@@ -26,7 +26,7 @@ function CardTitle({
   return (
     <h3
       className={cn(
-        "font-[family-name:var(--font-cormorant)] text-xl text-noir-beige",
+        "font-[family-name:var(--font-cormorant)] text-xl text-accent-warm",
         className
       )}
       {...props}

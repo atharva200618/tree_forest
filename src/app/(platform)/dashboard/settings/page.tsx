@@ -42,7 +42,7 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-lg space-y-6">
-      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-noir-beige">
+      <h1 className="font-[family-name:var(--font-cormorant)] text-3xl text-accent-warm">
         Settings
       </h1>
       <Card>

@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import mapboxgl from "mapbox-gl";
-import "mapbox-gl/dist/mapbox-gl.css";
+import type { Map as MaplibreMap, Marker } from "maplibre-gl";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { X } from "lucide-react";
+
+const FREE_MAP_STYLE =
+  "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
 
 interface MapStory {
   id: string;
@@ -20,11 +22,12 @@ interface MapStory {
 
 export function ForestMapbox() {
   const mapContainer = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<mapboxgl.Map | null>(null);
+  const mapRef = useRef<MaplibreMap | null>(null);
+  const markersRef = useRef<Marker[]>([]);
   const [stories, setStories] = useState<MapStory[]>([]);
   const [selected, setSelected] = useState<MapStory | null>(null);
   const [filter, setFilter] = useState("");
-  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const [mapError, setMapError] = useState(false);
 
   useEffect(() => {
     fetch("/api/stories?limit=100")
@@ -39,27 +42,45 @@ export function ForestMapbox() {
   }, []);
 
   useEffect(() => {
-    if (!mapContainer.current || !token) return;
+    if (!mapContainer.current || mapRef.current) return;
+    let destroyed = false;
 
-    mapboxgl.accessToken = token;
-    const map = new mapboxgl.Map({
-      container: mapContainer.current,
-      style: "mapbox://styles/mapbox/dark-v11",
-      center: [75.8, 26.9],
-      zoom: 5,
-    });
+    (async () => {
+      const maplibregl = (await import("maplibre-gl")).default;
+      await import("maplibre-gl/dist/maplibre-gl.css");
+      if (destroyed || !mapContainer.current) return;
 
-    mapRef.current = map;
-    map.addControl(new mapboxgl.NavigationControl(), "top-right");
+      const map = new maplibregl.Map({
+        container: mapContainer.current,
+        style: FREE_MAP_STYLE,
+        center: [75.8, 26.9],
+        zoom: 4,
+      });
+
+      map.on("style.load", () => {
+        map.setProjection({ type: "globe" });
+      });
+
+      map.on("error", () => setMapError(true));
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+      mapRef.current = map;
+    })();
 
     return () => {
-      map.remove();
+      destroyed = true;
+      markersRef.current.forEach((m) => m.remove());
+      markersRef.current = [];
+      mapRef.current?.remove();
+      mapRef.current = null;
     };
-  }, [token]);
+  }, []);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+
+    markersRef.current.forEach((m) => m.remove());
+    markersRef.current = [];
 
     const filtered = filter
       ? stories.filter((s) =>
@@ -67,26 +88,27 @@ export function ForestMapbox() {
         )
       : stories;
 
-    document.querySelectorAll(".mapboxgl-marker").forEach((el) => el.remove());
+    import("maplibre-gl").then(({ Marker }) => {
+      filtered.forEach((story) => {
+        const el = document.createElement("div");
+        el.className =
+          "h-4 w-4 cursor-pointer rounded-full bg-[#6B9B7F] shadow-[0_0_20px_rgba(107,155,127,0.7)] animate-pulse";
+        el.addEventListener("click", () => setSelected(story));
 
-    filtered.forEach((story) => {
-      const el = document.createElement("div");
-      el.className =
-        "h-4 w-4 cursor-pointer rounded-full bg-noir-glow shadow-[0_0_20px_rgba(126,231,135,0.7)] animate-pulse";
-      el.addEventListener("click", () => setSelected(story));
+        const marker = new Marker({ element: el })
+          .setLngLat([story.longitude!, story.latitude!])
+          .addTo(map);
 
-      new mapboxgl.Marker(el)
-        .setLngLat([story.longitude!, story.latitude!])
-        .addTo(map);
+        markersRef.current.push(marker);
+      });
     });
   }, [stories, filter]);
 
-  if (!token) {
+  if (mapError) {
     return (
       <GlassCard className="flex aspect-[16/10] items-center justify-center p-8 text-center">
-        <p className="text-noir-beige/60">
-          Add <code className="text-noir-glow">NEXT_PUBLIC_MAPBOX_TOKEN</code> to
-          enable the interactive forest map.
+        <p className="text-accent-warm/60">
+          Map tiles could not load. Try refreshing the page.
         </p>
       </GlassCard>
     );
@@ -102,8 +124,8 @@ export function ForestMapbox() {
             onClick={() => setFilter(t)}
             className={`rounded-full px-4 py-1.5 text-xs transition ${
               filter === t
-                ? "bg-noir-glow text-noir-bg"
-                : "border border-white/10 text-noir-beige/60 hover:border-noir-glow/30"
+                ? "bg-accent-glow text-bg-charcoal"
+                : "border border-white/10 text-accent-warm/60:border-accent-glow/30"
             }`}
           >
             {t || "All trees"}
@@ -116,14 +138,14 @@ export function ForestMapbox() {
           <GlassCard className="absolute bottom-4 left-4 right-4 max-w-sm p-4 sm:left-auto">
             <div className="flex justify-between">
               <div>
-                <p className="text-lg text-noir-glow">{selected.tree_type}</p>
-                <p className="text-sm font-medium text-noir-beige">{selected.title}</p>
-                <p className="text-xs text-noir-beige/50">
+                <p className="text-lg text-accent-glow">{selected.tree_type}</p>
+                <p className="text-sm font-medium text-accent-warm">{selected.title}</p>
+                <p className="text-xs text-accent-warm/50">
                   @{selected.profiles?.username} · {selected.location_label}
                 </p>
               </div>
               <button type="button" onClick={() => setSelected(null)} aria-label="Close">
-                <X className="h-4 w-4 text-noir-beige/50" />
+                <X className="h-4 w-4 text-accent-warm/50" />
               </button>
             </div>
           </GlassCard>

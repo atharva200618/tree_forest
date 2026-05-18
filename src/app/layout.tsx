@@ -34,9 +34,10 @@ export default function RootLayout({
           theme="dark"
           toastOptions={{
             style: {
-              background: "#111827",
-              border: "1px solid rgba(126,231,135,0.2)",
-              color: "#d6c6b8",
+              background: "var(--glass-medium)",
+              border: "1px solid rgba(107, 155, 127, 0.2)",
+              color: "var(--accent-warm)",
+              backdropFilter: "blur(20px)",
             },
           }}
         />

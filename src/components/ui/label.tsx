@@ -8,7 +8,7 @@ const Label = ({
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) => (
   <LabelPrimitive.Root
-    className={cn("text-sm font-medium text-noir-beige/80", className)}
+    className={cn("text-sm font-medium text-accent-warm/80", className)}
     {...props}
   />
 );
